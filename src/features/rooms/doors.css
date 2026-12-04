@@ -1,0 +1,114 @@
+/* Portes du hall (version sans 3D). La couleur vient de --door (couleur de la salle). */
+
+/* Encadrement : un chambranle sobre, à peine teinté de la couleur de la
+   salle ; la lumière vient de la salle derrière les battants. */
+.door-frame {
+  position: relative;
+  overflow: hidden;
+  border: 2px solid color-mix(in oklab, var(--door) 70%, var(--color-surface));
+  border-bottom-width: 0;
+  border-radius: 999px 999px 0.375rem 0.375rem;
+  background: radial-gradient(
+    ellipse at 50% 70%,
+    color-mix(in oklab, var(--door) 55%, var(--color-text)) 0%,
+    color-mix(in oklab, var(--door) 35%, transparent) 40%,
+    var(--color-bg) 80%
+  );
+  box-shadow: 0 24px 40px -28px color-mix(in oklab, black 90%, transparent);
+  perspective: 900px;
+}
+
+/* Les deux battants. */
+.door-leaf {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in oklab, var(--door) 22%, var(--color-surface)) 0%,
+      var(--color-surface) 55%,
+      color-mix(in oklab, var(--color-bg) 60%, var(--color-surface)) 100%
+    );
+  backface-visibility: hidden;
+}
+
+.door-leaf-left {
+  left: 0;
+  transform-origin: left center;
+  border-right: 1px solid color-mix(in oklab, var(--door) 50%, transparent);
+}
+
+.door-leaf-right {
+  right: 0;
+  transform-origin: right center;
+  border-left: 1px solid color-mix(in oklab, var(--door) 50%, transparent);
+}
+
+/* Panneau moulé de chaque battant. */
+.door-leaf::before {
+  content: "";
+  position: absolute;
+  inset: 38% 18% 10%;
+  border: 2px solid color-mix(in oklab, var(--door) 45%, transparent);
+  border-radius: 0.35rem;
+}
+
+/* Poignée. */
+.door-leaf::after {
+  content: "";
+  position: absolute;
+  top: 58%;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--door) 80%, var(--color-text));
+}
+
+.door-leaf-left::after {
+  right: 8%;
+}
+
+.door-leaf-right::after {
+  left: 8%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .door-leaf {
+    transition: transform 650ms cubic-bezier(0.55, 0, 0.25, 1);
+  }
+
+  /* Survol ou focus : la porte s'entrouvre. */
+  .door:hover .door-leaf-left,
+  .door:focus-visible .door-leaf-left {
+    transform: rotateY(-14deg);
+  }
+
+  .door:hover .door-leaf-right,
+  .door:focus-visible .door-leaf-right {
+    transform: rotateY(14deg);
+  }
+
+  /* Ouverture au clic, avant d'entrer dans la salle. */
+  .door-open .door-leaf-left,
+  .door-open:hover .door-leaf-left {
+    transform: rotateY(-105deg);
+  }
+
+  .door-open .door-leaf-right,
+  .door-open:hover .door-leaf-right {
+    transform: rotateY(105deg);
+  }
+
+  .door-open .door-frame {
+    animation: door-glow 650ms ease-out forwards;
+  }
+}
+
+/* À l'ouverture, la lumière de la salle se répand au sol devant la porte. */
+@keyframes door-glow {
+  to {
+    box-shadow: 0 28px 48px -20px color-mix(in oklab, var(--door) 55%, transparent);
+  }
+}
