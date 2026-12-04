@@ -35,13 +35,12 @@ En 2046, la mémoire collective s'efface et certains souvenirs du musée sont co
 
 ### Déroulé
 
-1. À l'entrée, le guide (bandeau « Mémoire corrompue », en bas à gauche) annonce : « Certains souvenirs sont corrompus : leurs dates sont fausses. Observez d'abord trois souvenirs intacts. »
-2. Le visiteur ouvre 3 fiches intactes différentes (faits réels, hors des 4 souvenirs à vérifier) : jauge « Mémoire de référence 0/3 ».
-3. À 3/3 : « La réparation est activée. » Le bouton « Signaler une incohérence » apparaît dans les fiches à vérifier.
-4. Le visiteur choisit l'année parmi 3 propositions. Si c'est juste, le tampon affiche la date corrigée, avec « Souvenir réparé ! » et le compteur « Anomalies 1/3 ». Sinon : « La mémoire reste floue. Relisez la fiche. »
-5. À 3/3 : « Bravo, la mémoire de 2046 est restaurée ! »
+1. Le visiteur ouvre 3 fiches intactes différentes (faits réels, hors des 4 souvenirs à vérifier) : la réparation s'active.
+2. Le bouton « Signaler une incohérence » apparaît alors dans les fiches à vérifier.
+3. Le visiteur choisit l'année parmi 3 propositions. Si c'est juste, le tampon affiche la date corrigée, avec « Souvenir réparé ! » et le compteur « Anomalies 1/3 ». Sinon : « La mémoire reste floue. Relisez la fiche. »
+4. À 3/3 : « Bravo, la mémoire de 2046 est restaurée ! »
 
-Le bouton « Indice » indique d'abord la salle, puis le panneau. La même aide s'affiche toute seule après une minute sans découverte.
+Une alerte compacte (une ligne, en bas à gauche) indique la progression (0/3), puis la salle où se trouve le prochain bug, avec un lien pour s'y rendre, et le compteur d'anomalies.
 
 ### Les 3 anomalies
 
@@ -63,6 +62,6 @@ Tant qu'un souvenir n'est pas réparé, la bonne année n'apparaît ni dans la c
 
 - Les données réelles (`src/data/exhibitions.ts`, `src/data/quiz.ts`) restent justes. L'erreur est une surcouche : `src/data/matrix.ts` (années, propositions, indices, textes masqués, messages).
 - Progression : `src/stores/matrix.ts` (zustand, sauvegardée dans le navigateur), séparée du passeport, qui fonctionne comme avant.
-- Interface : `src/features/matrix/` (bandeau du guide, tampon d'archive, bloc de réparation de la fiche).
+- Interface : `src/features/matrix/` (alerte compacte, tampon d'archive, bloc de réparation de la fiche).
 - Accessibilité : tout se fait au clavier, et les messages sont annoncés aux lecteurs d'écran (`role="status"`).
 - La visite 3D (`/musee`) n'est pas concernée par le défi : elle affiche les données réelles.

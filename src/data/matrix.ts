@@ -61,13 +61,7 @@ export const corruptedMemories: CorruptedMemory[] = [
 /** Nombre de souvenirs intacts à observer avant de pouvoir réparer. */
 export const REFERENCE_GOAL = 3;
 
-/** Délai sans découverte avant l'aide automatique (ms). */
-export const IDLE_HINT_DELAY = 60_000;
-
 export const matrixText = {
-  intro:
-    "Certains souvenirs sont corrompus : leurs dates sont fausses. Observez d'abord trois souvenirs intacts.",
-  activated: "La réparation est activée.",
   repaired: "Souvenir réparé !",
   wrong: "La mémoire reste floue. Relisez la fiche.",
   trap: "Ce souvenir est intact. Méfiez-vous des apparences.",

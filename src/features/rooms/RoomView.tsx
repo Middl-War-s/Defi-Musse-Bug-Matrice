@@ -198,7 +198,7 @@ export default function RoomView({ roomId }: { roomId: string }) {
       {quizOpen && <RoomQuiz roomId={room.id} onClose={() => setQuizOpen(false)} />}
       <PassportBadge />
       <HelpButton />
-      <MatrixGuide />
+      <MatrixGuide currentRoomId={room.id} />
     </main>
   );
 }
